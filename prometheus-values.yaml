@@ -1,0 +1,35 @@
+# --- kube-state-metrics (REQUIRED: enabled = true) ---
+kube-state-metrics:
+  enabled: true
+  replicas: 1
+
+# Node-level metrics (DaemonSet: one pod per k3d node)
+# No replicas setting: a DaemonSet runs one pod per node automatically
+prometheus-node-exporter:
+  enabled: true
+  replicas: 1
+
+alertmanager:
+  enabled: false
+  persistence:
+    enabled: false
+# If you don't mention this by default it will be true
+
+prometheus-pushgateway:
+  enabled: false
+
+server:
+  replicaCount: 1
+  # Lab setup: no PVC needed, keeps pods starting fast in Codespaces
+  persistentVolume:
+    enabled: false
+  service:
+    type: ClusterIP
+    servicePort: 80
+  global:
+    scrape_interval: 15s
+    evaluation_interval: 15s
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
