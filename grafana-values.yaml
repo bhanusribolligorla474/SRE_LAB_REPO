@@ -1,0 +1,27 @@
+replicas: 1
+
+adminUser: admin
+adminPassword: Admin$9087
+
+service:
+  type: ClusterIP
+  port: 80
+
+persistence:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# Prometheus datasource, auto-provisioned
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus-server.monitoring.svc.cluster.local
+        isDefault: true
