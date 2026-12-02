@@ -2,7 +2,6 @@
 
 In this lab we create a small Kubernetes cluster (**k3d**) inside a **GitHub Codespace**, then install **Prometheus** and **Grafana** on it using **Helm**.
 
-> **Copy commands:** every command is in its own grey box (`bash`). On GitHub, hover over the box and click the **copy icon** at the top-right, then paste it in the terminal.
 
 > In every screenshot, the **red boxes with numbers** show what to click or look at, in order (1, 2, 3...).
 
